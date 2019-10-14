@@ -1,3 +1,9 @@
-Percona Backup for MongoDB is a distributed application.
+Percona Backup for MongoDB is a distributed application. Because distributed code is time-consuming to read by just the code itself some internals are explained here in wiki.
 
-This wiki contains summaries of the internals.
+[Agent communication Internals](Agent-communication-Internals)
+
+[Backup stage Internals](Backup-stage-Internals)
+
+[Restore stage Internals](Restore-stage-Internals)
+
+[Archive data format](Archive-data-format)
