@@ -1,6 +1,6 @@
 # PBM Connection topology
 
-`pbm-agent` nodes only connect to a single node, plus auto-create connections to some other nodes in the same cluster (if a cluster). As such pbm-agents only participate in the backups and restores of a single cluster or non-sharded replicaset.
+`pbm-agent` nodes first make a connection to a single `mongod` process on localhost, and then auto-create connections to some other nodes in the same cluster (if a cluster). As such pbm-agents only participate in the backups and restores of a single cluster or non-sharded replicaset.
 
 The `pbm` CLI also only works with a single cluster or non-sharded replicaset at a time. It is a stateless command though, so it can connect to different clusters from one command to the next without conflicting the operations between those clusters or non-sharded replicasets.
 
