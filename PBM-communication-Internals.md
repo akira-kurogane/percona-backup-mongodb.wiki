@@ -18,6 +18,8 @@ The ability to connect to the mongod nodes and make reads and writes in the [PBM
 
 The `pbm` CLI and `pbm-agent` nodes both use a mongodb user as their authentication. No specific user name is required, but it should be a user in the "admin" collection.
 
+**N.b.** The user needs to be created on every shard as well as the configsvr replicaset in a cluster. So connect to the primary in the configsvr replicaset and run the createUser command there; then repeat the same thing for every shared too. (This is requirement for DBA-use accounts in general with MongoDB; it is not special for PBM only.)
+
 ## Programmatic reuse of same user name and password
 
 When `pbm-agent` automatically makes new connections to other parts of the topology it reuses the same username and password. E.g. from URI `mongodb://myuser:mypass@localhost:27018/` it makes new URI `mongodb://myuser:mypass@configsvrA:27019,.../?replicaSet=configrs`. In theory the `pbm` CLI and `pbm-agent` could connect with a different user, but this is not tested. There may be slight differences in the privileges that the pbm `CLI` uses vs. the `pbm-agent` processes too, but as of v1.0 there has been no plan to separate and reduce. Keeping this part simple for now.
